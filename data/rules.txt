@@ -1,0 +1,8 @@
+R1|1|P010|symptom=Yellow leaves:40,soil=Very Wet:40,growth=Slow:20
+R2|1|P020|symptom=Yellow leaves:50,growth=Slow:50
+R3|1|P030|symptom=Wilting:50,soil=Dry:30,rain=None:20
+R4|1|P040|symptom=Brown spots:60,humidity=High:40
+R5|1|P050|symptom=Brown spots:50,humidity=High:30,rain=Heavy:20
+R6|1|P060|symptom=Yellow leaves:30,soil=Very Wet:40,growth=Slow:30
+R7|1|P070|symptom=Yellow leaves:30,growth=Slow:30,stage=Flowering:40
+R8|1|P080|symptom=Brown spots:60,humidity=High:40

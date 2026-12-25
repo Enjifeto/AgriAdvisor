@@ -1,0 +1,8 @@
+P010|Teff|Waterlogging|Improve field drainage
+P020|Maize|Nutrient deficiency|Test the soil before applying fertilizer
+P030|Maize|Water shortage|Irrigate if possible and mulch
+P040|Wheat|Possible rust disease|Ask an expert to inspect the plants
+P050|Potato|Possible late blight|Remove affected leaves; contact an expert quickly
+P060|Tomato|Excessive watering|Check soil drainage; review watering practices
+P070|Tomato|Nutrient deficiency|Test the soil; check for other symptoms
+P080|Tomato|Possible fungal problem|Improve air flow; inspect regularly
