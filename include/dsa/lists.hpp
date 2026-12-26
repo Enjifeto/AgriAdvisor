@@ -15,22 +15,46 @@ template <class T> class ArrayList {
 public:
     ArrayList() = default;
     ArrayList(const ArrayList& o) { *this = o; }
+    ArrayList(ArrayList&& o) noexcept : a(o.a), n(o.n), cap(o.cap) { o.a = nullptr; o.n = 0; o.cap = 0; }
     ~ArrayList() { delete[] a; }
     ArrayList& operator=(const ArrayList& o) {
-        if (this != &o) { n = 0; for (int i = 0; i < o.n; i++) push(o.a[i]); }
+        if (this != &o) {
+            if (o.n > cap) {
+                int next = o.n < 8 ? 8 : o.n;
+                T* b = new T[next];
+                delete[] a; a = b; cap = next;
+            }
+            n = o.n;
+            for (int i = 0; i < n; i++) a[i] = o.a[i];
+        }
         return *this;
     }
-    void push(const T& v) {
-        T copy = v;
-        if (n == cap) {
-            cap = cap ? cap * 2 : 8;
-            T* b = new T[cap];
-            for (int i = 0; i < n; i++) b[i] = a[i];
-            delete[] a; a = b;
+    ArrayList& operator=(ArrayList&& o) noexcept {
+        if (this != &o) {
+            delete[] a;
+            a = o.a; n = o.n; cap = o.cap;
+            o.a = nullptr; o.n = 0; o.cap = 0;
         }
-        a[n++] = copy;
+        return *this;
     }
-    void removeAt(int i) { for (; i + 1 < n; i++) a[i] = a[i + 1]; n--; }
+    void reserve(int minCap) {
+        if (minCap <= cap) return;
+        int next = cap ? cap : 8;
+        while (next < minCap) next *= 2;
+        T* b = new T[next];
+        for (int i = 0; i < n; i++) b[i] = static_cast<T&&>(a[i]);
+        delete[] a; a = b; cap = next;
+    }
+    void push(const T& v) {
+        if (n == cap) {
+            T copy = v;
+            reserve(cap ? cap * 2 : 8);
+            a[n++] = static_cast<T&&>(copy);
+            return;
+        }
+        a[n++] = v;
+    }
+    void removeAt(int i) { if (i < 0 || i >= n) return; for (; i + 1 < n; i++) a[i] = static_cast<T&&>(a[i + 1]); n--; }
     int size() const { return n; }
     T& operator[](int i) { return a[i]; }
     const T& operator[](int i) const { return a[i]; }

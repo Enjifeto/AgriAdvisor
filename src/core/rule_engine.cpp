@@ -20,9 +20,8 @@ ArrayList<Problem> problems() { // sorted by code
 // Scores every rule of the chosen crop: matched weight * 100 / total weight.
 // At least one symptom must match. Results are ranked with heap sort.
 // Rule record: id|version|problemCode|key=value:weight,...
-ArrayList<Result> analyze(const string &crop, const Lines &facts) {
-    ArrayList<Problem> all = problems();
-    Lines rules = load("rules.txt");
+ArrayList<Result> analyze(const string &crop, const Lines &facts,
+                          const ArrayList<Problem> &all, const Lines &rules) {
     ArrayList<Result> out;
     for (int i = 0; i < rules.size(); i++) {
         Lines f = split(rules[i], '|');
@@ -58,25 +57,37 @@ ArrayList<Result> analyze(const string &crop, const Lines &facts) {
     return out;
 }
 
+ArrayList<Result> analyze(const string &crop, const Lines &facts) {
+    return analyze(crop, facts, problems(), load("rules.txt"));
+}
+
 // Displays one stored case.
 // Record: id|user|crop|facts|status|results|review
 // Results: name~score~detail, separated by ^
 void showCase(const string &line) {
     Lines f = split(line, '|');
-    cout << "\nCase " << f[0] << " | " << f[1] << " | " << f[2] << " | " << f[4]
+    if (f.size() < 7) {
+        cout << "\n[Malformed case record]\n";
+        return;
+    }
+    cout << "\n------------------------------------------------------------\n"
+         << "Case " << f[0] << " | " << f[1] << " | " << f[2] << " | " << f[4]
          << "\nObserved: " << f[3] << "\n";
     int best = 0;
     if (f[5] != "-") {
         Lines r = split(f[5], '^');
         for (int i = 0; i < r.size(); i++) {
             Lines p = split(r[i], '~');
+            if (p.size() < 3)
+                continue;
             cout << "  " << p[0] << ": " << p[1] << "% match\n     " << p[2] << "\n";
-            if (i == 0)
+            if (best == 0)
                 best = std::atoi(p[1].c_str());
         }
     }
     if (best < 50)
         cout << "Not enough information. Please consult an agricultural expert.\n";
     cout << "Expert review: " << f[6]
-         << "\n(Scores show rule matching, not disease probability.)\n";
+         << "\n(Scores show rule matching, not disease probability.)"
+         << "\n------------------------------------------------------------\n";
 }

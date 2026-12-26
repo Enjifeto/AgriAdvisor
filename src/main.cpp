@@ -17,6 +17,10 @@ void login() {
         return;
     }
     Lines f = split(users[at], '|');
+    if (f.size() < 6) {
+        cout << "Corrupted account record.\n";
+        return;
+    }
     if (hashPassword(pass, f[1]) != f[2]) {
         cout << "Wrong password.\n";
         return;
@@ -45,7 +49,7 @@ void login() {
 // Entry point: first-time setup, then the welcome menu.
 int main() {
     if (!load("crops.txt").size()) {
-        cout << "Run the program from the APAAS folder.\n";
+        cout << "Run the program from the AgriAdvisor folder.\n";
         return 1;
     }
     // First run: passwords are typed in, never written in the source code
@@ -60,8 +64,10 @@ int main() {
         }
     }
     while (true) {
-        cout << "\n=== Agricultural Problem Analysis and Advisory System ===\n1 Register  2 Login  "
-                "0 Exit\n";
+        cout << "\n========================================================\n"
+             << "  AgriAdvisor — Agricultural Advisory System (APAAS)\n"
+             << "========================================================\n"
+             << "  1 Register   2 Login   0 Exit\n";
         int c = number("Choice: ", 0, 2);
         if (c == 0)
             return 0;
@@ -72,9 +78,11 @@ int main() {
         // Registration: respect the farmer limit set by the administrator
         Lines users = load("users.txt"), s = load("settings.txt");
         int limit = s.size() ? std::atoi(s[0].c_str()) : 0, farmers = 0;
-        for (int i = 0; i < users.size(); i++)
-            if (split(users[i], '|')[3] == "farmer")
+        for (int i = 0; i < users.size(); i++) {
+            Lines uf = split(users[i], '|');
+            if (uf.size() > 3 && uf[3] == "farmer")
                 farmers++;
+        }
         if (limit && farmers >= limit)
             cout << "Registration limit reached.\n";
         else

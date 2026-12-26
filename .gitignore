@@ -1,0 +1,12 @@
+# Build artifacts
+*.exe
+*.o
+advisor
+tests
+tests_bin
+
+# Runtime / personal account data
+data/users.txt
+data/audit.txt
+data/cases.txt
+data/settings.txt

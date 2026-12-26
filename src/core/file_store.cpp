@@ -19,9 +19,12 @@ Lines load(const string &file) {
     std::ifstream in("data/" + file);
     Lines out;
     string s;
-    while (std::getline(in, s))
+    while (std::getline(in, s)) {
+        if (!s.empty() && s.back() == '\r')
+            s.pop_back();
         if (!s.empty())
             out.push(s);
+    }
     return out;
 }
 

@@ -20,9 +20,16 @@ void farmer(const string &user) {
             return;
         Lines cases = load("cases.txt");
         if (c == 2) {
-            for (int i = 0; i < cases.size(); i++)
-                if (split(cases[i], '|')[1] == user)
+            bool any = false;
+            for (int i = 0; i < cases.size(); i++) {
+                Lines f = split(cases[i], '|');
+                if (f.size() > 1 && f[1] == user) {
                     showCase(cases[i]);
+                    any = true;
+                }
+            }
+            if (!any)
+                cout << "No cases submitted yet.\n";
             continue;
         }
         // Step 1: choose the crop
@@ -69,8 +76,8 @@ void farmer(const string &user) {
         facts.push("severity=" + pick("Severity", split("Mild,Moderate,Severe", ',')));
         facts.push("days=" + to_string(number("Days since problem started: ", 0, 365)));
 
-        // Step 5: analyze, save and show the result
-        ArrayList<Result> res = analyze(crop, facts);
+        // Step 5: analyze (reusing loaded problems & rules), save and show the result
+        ArrayList<Result> res = analyze(crop, facts, all, rules);
         string out;
         int id = 1;
         for (int i = 0; i < res.size(); i++)

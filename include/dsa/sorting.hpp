@@ -27,16 +27,23 @@ template <class T, class L> void insertionSort(T* a, int n, L less) {
     }
 }
 
-template <class T, class L> void mergeSort(T* a, int n, L less) {
+template <class T, class L> void mergeSortRec(T* a, T* t, int n, L less) {
     if (n < 2) return;
     int m = n / 2;
-    mergeSort(a, m, less); mergeSort(a + m, n - m, less);
-    T* t = new T[n];
+    mergeSortRec(a, t, m, less);
+    mergeSortRec(a + m, t + m, n - m, less);
+    if (!less(a[m], a[m - 1])) return;
     int i = 0, j = m, k = 0;
     while (i < m && j < n) t[k++] = less(a[j], a[i]) ? a[j++] : a[i++];
     while (i < m) t[k++] = a[i++];
     while (j < n) t[k++] = a[j++];
     for (k = 0; k < n; k++) a[k] = t[k];
+}
+
+template <class T, class L> void mergeSort(T* a, int n, L less) {
+    if (n < 2) return;
+    T* t = new T[n];
+    mergeSortRec(a, t, n, less);
     delete[] t;
 }
 

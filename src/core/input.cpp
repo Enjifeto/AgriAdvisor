@@ -10,9 +10,14 @@ string ask(const string &prompt) { // rejects file separator characters
         string s;
         if (!std::getline(cin, s))
             std::exit(0);
-        if (!s.empty() && s.find_first_of("|;:,=") == string::npos)
+        size_t first = s.find_first_not_of(" \t\r\n");
+        if (first == string::npos)
+            s.clear();
+        else
+            s = s.substr(first, s.find_last_not_of(" \t\r\n") - first + 1);
+        if (!s.empty() && s.find_first_of("|;:,=^~") == string::npos)
             return s;
-        cout << "Required; do not use | ; : , =\n";
+        cout << "Required; do not use | ; : , = ^ ~\n";
     }
 }
 
